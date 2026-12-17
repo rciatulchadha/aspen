@@ -24,7 +24,7 @@ spec:
       containers:
         - name: database-migration
 
-          image: rogers-registry-opp-ldc-poc-quay-openshift-operators.apps.opp-ldc-cl-01.rpc.ren.rogers.com/batch_ops/aspen:0.1.17
+          image: rogers-registry-opp-ldc-poc-quay-openshift-operators.apps.opp-ldc-cl-01.rpc.ren.rogers.com/batch_ops/aspen:0.1.18
           imagePullPolicy: IfNotPresent
 
           env:

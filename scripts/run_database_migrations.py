@@ -6,6 +6,7 @@ from pathlib import Path
 
 from sqlalchemy import create_engine, text
 from sqlalchemy.exc import SQLAlchemyError
+from psycopg import sql as psycopg_sql
 
 
 MIGRATION_PATTERN = re.compile(
@@ -179,7 +180,9 @@ def execute_sql_file(
             f"{migration['path']}"
         )
 
-    connection.exec_driver_sql(sql)
+    connection.connection.driver_connection.execute(
+    	psycopg_sql.SQL(sql)
+    )
 
 
 def record_migration(

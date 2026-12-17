@@ -38,7 +38,8 @@ BEGIN
         subenvironment,
         resource,
         est_time,
-        criticalact,
+        schedule_date,
+	criticalact,
         deleted,
         unplannedact
     )
@@ -53,6 +54,7 @@ BEGIN
         f.subenvironment,
         f.resource,
         f.est_time,
+        v_target_date::date,
         f.criticalact,
         f.deleted,
         false
@@ -67,19 +69,13 @@ BEGIN
       AND f.deleted = false
 
       AND NOT EXISTS (
-          SELECT 1
-
-          FROM activities existing
-
-          WHERE existing.taskno =
-                f.taskno
-
-            AND existing.est_time =
-                f.est_time
-
-            AND existing.environment =
-                f.environment
-      );
+    SELECT 1
+    FROM public.activities existing
+    WHERE existing.taskno = f.taskno
+      AND existing.environment = f.environment
+      AND existing.schedule_date = v_target_date::date
+      AND existing.deleted = false
+);
 
 
     GET DIAGNOSTICS
@@ -96,4 +92,3 @@ BEGIN
 END;
 
 $procedure$
-

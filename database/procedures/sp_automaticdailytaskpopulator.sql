@@ -80,7 +80,6 @@ BEGIN
           )
           OR existing.est_time = f.est_time
       )
-    )
 );
 
 

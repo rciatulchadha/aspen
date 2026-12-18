@@ -69,16 +69,19 @@ def count_missing_activities(
                   IS NOT NULL
               AND generated.deleted = false
               AND NOT EXISTS (
-                  SELECT 1
-                  FROM activities existing
-                  WHERE existing.taskno =
-                        generated.taskno
-                    AND existing.environment =
-                        generated.environment
-                    AND existing.schedule_date =
-                        CAST(:schedule_date AS date)
-                    AND existing.deleted = false
-              )
+		    SELECT 1
+		    FROM public.activities existing
+		    WHERE existing.taskno = generated.taskno
+		      AND existing.environment = generated.environment
+		      AND (
+			  (
+		              existing.schedule_date =
+		                  CAST(:schedule_date AS date)
+		              AND existing.deleted = false
+		          )
+		          OR existing.est_time = generated.est_time
+		      )
+	     )
             """
         ),
         {

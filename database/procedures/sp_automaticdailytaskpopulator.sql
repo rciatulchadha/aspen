@@ -68,13 +68,19 @@ BEGIN
     WHERE f.taskno IS NOT NULL
       AND f.deleted = false
 
-      AND NOT EXISTS (
+    AND NOT EXISTS (
     SELECT 1
     FROM public.activities existing
     WHERE existing.taskno = f.taskno
       AND existing.environment = f.environment
-      AND existing.schedule_date = v_target_date::date
-      AND existing.deleted = false
+      AND (
+          (
+              existing.schedule_date = v_target_date::date
+              AND existing.deleted = false
+          )
+          OR existing.est_time = f.est_time
+      )
+    )
 );
 
 
